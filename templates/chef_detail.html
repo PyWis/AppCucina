@@ -4,7 +4,7 @@
 {% block content %}
 <section class="section">
     <div class="container">
-        <a href="{{ url_for('chefs') }}" class="back-link">← Torna ai chef</a>
+        <a href="{{ url_for('chefs') }}" class="back-link">← Back to chefs</a>
         <div class="chef-profile">
             <div class="chef-profile-header">
                 <div class="chef-avatar chef-avatar-xl">{{ chef.flag }}</div>
@@ -13,7 +13,7 @@
                     <h1>{{ chef.name }}</h1>
                     <div class="chef-rating-row">
                         <span class="rating-lg">⭐ {{ chef.rating }} / 5.0</span>
-                        <span class="price-lg">da €{{ chef.price_per_hour }}/ora</span>
+                        <span class="price-lg">from €{{ chef.price_per_hour }}/h</span>
                     </div>
                     <p class="chef-bio">{{ chef.bio }}</p>
                     <div class="specialties specialties-lg">
@@ -26,21 +26,21 @@
 
             <div class="chef-profile-body">
                 <div class="info-card">
-                    <h3>Cosa è incluso</h3>
+                    <h3>What's included</h3>
                     <ul class="include-list">
-                        <li>✅ Spesa e ingredienti inclusi</li>
-                        <li>✅ Preparazione e cottura completa</li>
-                        <li>✅ Presentazione e impiattamento</li>
-                        <li>✅ Pulizia del piano di lavoro</li>
-                        <li>✅ Menu personalizzabile</li>
-                        <li>✅ Adattamento a esigenze alimentari</li>
+                        <li>✅ Shopping and ingredients included</li>
+                        <li>✅ Full preparation and cooking</li>
+                        <li>✅ Presentation and plating</li>
+                        <li>✅ Workspace cleanup</li>
+                        <li>✅ Customisable menu</li>
+                        <li>✅ Adaptation to dietary needs</li>
                     </ul>
                 </div>
                 <div class="info-card">
-                    <h3>Budget del pasto</h3>
+                    <h3>Meal budget breakdown</h3>
                     <div class="budget-breakdown">
                         <div class="budget-item">
-                            <span>🛒 Ingredienti</span>
+                            <span>🛒 Ingredients</span>
                             <span>5–15%</span>
                         </div>
                         <div class="budget-item">
@@ -57,7 +57,7 @@
 
             <div class="book-cta">
                 <a href="{{ url_for('book') }}?chef_id={{ chef.id }}" class="btn-primary btn-xl">
-                    Prenota {{ chef.name }}
+                    Book {{ chef.name }}
                 </a>
             </div>
         </div>

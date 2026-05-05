@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Ricette – Chef at Home{% endblock %}
+{% block title %}Recipes – Chef at Home{% endblock %}
 
 {% block content %}
 <section class="page-hero">
     <div class="container">
-        <h1>Ricette della Settimana</h1>
-        <p>Consigli settimanali e ricette esclusive dai nostri chef internazionali</p>
+        <h1>Recipes of the Week</h1>
+        <p>Weekly tips and exclusive recipes from our international chefs</p>
     </div>
 </section>
 
 <section class="section">
     <div class="container">
         <div class="filter-bar">
-            <span class="filter-label">Dieta:</span>
-            <a href="{{ url_for('recipes') }}" class="filter-btn {% if not diet_filter %}active{% endif %}">Tutte</a>
-            {% for diet in ['vegan','vegetariano','gluten-free','keto'] %}
+            <span class="filter-label">Diet:</span>
+            <a href="{{ url_for('recipes') }}" class="filter-btn {% if not diet_filter %}active{% endif %}">All</a>
+            {% for diet in ['vegan','vegetarian','gluten-free','keto'] %}
             <a href="{{ url_for('recipes', diet=diet, premium='true' if show_premium else 'false') }}"
                class="filter-btn {% if diet_filter == diet %}active{% endif %}">{{ diet }}</a>
             {% endfor %}
@@ -44,7 +44,7 @@
                         {% endfor %}
                     </div>
                     {% if recipe.premium %}
-                    <a href="{{ url_for('premium') }}" class="btn-gold btn-sm">Sblocca Premium</a>
+                    <a href="{{ url_for('premium') }}" class="btn-gold btn-sm">Unlock Premium</a>
                     {% endif %}
                 </div>
             </div>
@@ -54,16 +54,16 @@
         {% if not recipes %}
         <div class="empty-state">
             <span>🍳</span>
-            <p>Nessuna ricetta trovata con questi filtri.</p>
-            <a href="{{ url_for('recipes') }}" class="btn-primary">Vedi tutte</a>
+            <p>No recipes found with these filters.</p>
+            <a href="{{ url_for('recipes') }}" class="btn-primary">View all</a>
         </div>
         {% endif %}
 
         {% if not show_premium %}
         <div class="premium-teaser">
-            <h3>✨ Vuoi accedere alle ricette Premium?</h3>
-            <p>Video masterclass, piani pasto personalizzati, lista della spesa automatica e tracking nutrizionale.</p>
-            <a href="{{ url_for('premium') }}" class="btn-gold">Scopri Premium</a>
+            <h3>✨ Want access to Premium recipes?</h3>
+            <p>Video masterclasses, personalised meal plans, automatic shopping list and nutritional tracking.</p>
+            <a href="{{ url_for('premium') }}" class="btn-gold">Discover Premium</a>
         </div>
         {% endif %}
     </div>

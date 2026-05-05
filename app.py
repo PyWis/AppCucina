@@ -9,67 +9,67 @@ CHEFS = [
     {
         "id": 1,
         "name": "Marco Rossi",
-        "cuisine": "Italiana",
+        "cuisine": "Italian",
         "flag": "🇮🇹",
-        "specialties": ["Pasta fresca", "Risotto", "Pesce"],
+        "specialties": ["Fresh pasta", "Risotto", "Fish"],
         "rating": 4.9,
         "price_per_hour": 120,
-        "bio": "Chef stellato con 15 anni di esperienza nella cucina italiana tradizionale e creativa.",
+        "bio": "Michelin-starred chef with 15 years of experience in traditional and creative Italian cuisine.",
         "photo": "chef1",
     },
     {
         "id": 2,
         "name": "Pierre Dubois",
-        "cuisine": "Francese",
+        "cuisine": "French",
         "flag": "🇫🇷",
         "specialties": ["Haute cuisine", "Patisserie", "Sauces"],
         "rating": 4.8,
         "price_per_hour": 140,
-        "bio": "Formato al Cordon Bleu di Parigi, porta l'eleganza della cucina francese direttamente a casa tua.",
+        "bio": "Trained at Le Cordon Bleu in Paris, he brings the elegance of French cuisine directly to your home.",
         "photo": "chef2",
     },
     {
         "id": 3,
         "name": "Yuki Tanaka",
-        "cuisine": "Giapponese",
+        "cuisine": "Japanese",
         "flag": "🇯🇵",
         "specialties": ["Sushi", "Ramen", "Kaiseki"],
         "rating": 5.0,
         "price_per_hour": 160,
-        "bio": "Master sushi chef da Tokyo con 20 anni di esperienza. Porta l'arte kaiseki nelle case europee.",
+        "bio": "Master sushi chef from Tokyo with 20 years of experience. Brings the art of kaiseki into European homes.",
         "photo": "chef3",
     },
     {
         "id": 4,
         "name": "Sofia García",
-        "cuisine": "Spagnola",
+        "cuisine": "Spanish",
         "flag": "🇪🇸",
         "specialties": ["Tapas", "Paella", "Pintxos"],
         "rating": 4.7,
         "price_per_hour": 110,
-        "bio": "Originaria di San Sebastián, patria della cucina molecolare e dei migliori pintxos del mondo.",
+        "bio": "Originally from San Sebastián, birthplace of molecular cuisine and the world's finest pintxos.",
         "photo": "chef4",
     },
     {
         "id": 5,
         "name": "Amara Diallo",
-        "cuisine": "Africana Fusion",
+        "cuisine": "African Fusion",
         "flag": "🌍",
-        "specialties": ["Tagine", "Jollof", "Spezie esotiche"],
+        "specialties": ["Tagine", "Jollof", "Exotic spices"],
         "rating": 4.8,
         "price_per_hour": 100,
-        "bio": "Specialista di cucine africane e fusion mediterranea con ingredienti esotici selezionati.",
+        "bio": "Specialist in African and Mediterranean fusion cuisines with hand-picked exotic ingredients.",
         "photo": "chef5",
     },
     {
         "id": 6,
         "name": "Lena Weber",
-        "cuisine": "Nordica & Vegan",
+        "cuisine": "Nordic & Vegan",
         "flag": "🇩🇪",
         "specialties": ["Plant-based", "Gluten-free", "Raw food"],
         "rating": 4.9,
         "price_per_hour": 115,
-        "bio": "Pioniera della cucina plant-based in Europa. Specializzata in menu vegani, keto e gluten-free.",
+        "bio": "Pioneer of plant-based cuisine in Europe. Specialised in vegan, keto and gluten-free menus.",
         "photo": "chef6",
     },
 ]
@@ -77,68 +77,68 @@ CHEFS = [
 RECIPES = [
     {
         "id": 1,
-        "title": "Risotto al Tartufo Nero",
-        "cuisine": "Italiana",
-        "diet": ["vegetariano"],
+        "title": "Black Truffle Risotto",
+        "cuisine": "Italian",
+        "diet": ["vegetarian"],
         "time": 35,
-        "difficulty": "Media",
+        "difficulty": "Medium",
         "image_emoji": "🍚",
-        "description": "Un classico risotto mantecato con tartufo nero pregiato delle Marche.",
+        "description": "A classic creamy risotto with prized black truffle from the Marche region.",
         "premium": False,
     },
     {
         "id": 2,
-        "title": "Salmone Glassato al Miso",
-        "cuisine": "Giapponese",
+        "title": "Miso-Glazed Salmon",
+        "cuisine": "Japanese",
         "diet": ["gluten-free"],
         "time": 25,
-        "difficulty": "Facile",
+        "difficulty": "Easy",
         "image_emoji": "🐟",
-        "description": "Filetto di salmone selvaggio marinato nel miso bianco e grigliato a perfezione.",
+        "description": "Wild salmon fillet marinated in white miso and grilled to perfection.",
         "premium": False,
     },
     {
         "id": 3,
-        "title": "Bowl Keto Avocado & Uova",
-        "cuisine": "Internazionale",
-        "diet": ["keto", "gluten-free", "vegetariano"],
+        "title": "Keto Avocado & Egg Bowl",
+        "cuisine": "International",
+        "diet": ["keto", "gluten-free", "vegetarian"],
         "time": 15,
-        "difficulty": "Facile",
+        "difficulty": "Easy",
         "image_emoji": "🥑",
-        "description": "Bowl proteica ricca di grassi buoni, perfetta per chi segue una dieta chetogenica.",
+        "description": "Protein-rich bowl packed with healthy fats, perfect for those following a ketogenic diet.",
         "premium": False,
     },
     {
         "id": 4,
-        "title": "Tagine di Agnello con Albicocche",
-        "cuisine": "Africana",
+        "title": "Lamb Tagine with Apricots",
+        "cuisine": "African",
         "diet": ["gluten-free"],
         "time": 90,
-        "difficulty": "Media",
+        "difficulty": "Medium",
         "image_emoji": "🫕",
-        "description": "Stufato marocchino lento con spezie aromatiche, albicocche secche e mandorle tostate.",
+        "description": "Slow Moroccan stew with aromatic spices, dried apricots and toasted almonds.",
         "premium": True,
     },
     {
         "id": 5,
-        "title": "Masterclass: Pasta Fresca Fatta in Casa",
-        "cuisine": "Italiana",
-        "diet": ["vegetariano"],
+        "title": "Masterclass: Homemade Fresh Pasta",
+        "cuisine": "Italian",
+        "diet": ["vegetarian"],
         "time": 60,
-        "difficulty": "Media",
+        "difficulty": "Medium",
         "image_emoji": "🍝",
-        "description": "Video masterclass esclusiva con Chef Marco: impara a fare tagliatelle e ravioli da zero.",
+        "description": "Exclusive video masterclass with Chef Marco: learn to make tagliatelle and ravioli from scratch.",
         "premium": True,
     },
     {
         "id": 6,
-        "title": "Burger Vegan di Lenticchie",
-        "cuisine": "Internazionale",
+        "title": "Lentil Vegan Burger",
+        "cuisine": "International",
         "diet": ["vegan", "gluten-free"],
         "time": 30,
-        "difficulty": "Facile",
+        "difficulty": "Easy",
         "image_emoji": "🌿",
-        "description": "Hamburger 100% vegetale con lenticchie rosse, spezie e salsa tahini fatta in casa.",
+        "description": "100% plant-based burger with red lentils, spices and homemade tahini sauce.",
         "premium": False,
     },
 ]
@@ -164,7 +164,7 @@ def chefs():
 def chef_detail(chef_id):
     chef = next((c for c in CHEFS if c["id"] == chef_id), None)
     if not chef:
-        flash("Chef non trovato.", "error")
+        flash("Chef not found.", "error")
         return redirect(url_for("chefs"))
     return render_template("chef_detail.html", chef=chef)
 
@@ -187,9 +187,9 @@ def book():
             "created_at": datetime.now().isoformat(),
         }
         chef = next((c for c in CHEFS if c["id"] == booking["chef_id"]), None)
-        booking["chef_name"] = chef["name"] if chef else "N/D"
+        booking["chef_name"] = chef["name"] if chef else "N/A"
         BOOKINGS.append(booking)
-        flash(f"Prenotazione confermata! Il tuo chef {booking['chef_name']} ti contatterà entro 24 ore.", "success")
+        flash(f"Booking confirmed! Your chef {booking['chef_name']} will contact you within 24 hours.", "success")
         return redirect(url_for("booking_confirmation", booking_id=booking["id"]))
     preselected = request.args.get("chef_id", "")
     return render_template("book.html", chefs=chefs_list, preselected=preselected)
@@ -224,7 +224,7 @@ def premium():
 @app.route("/contact", methods=["GET", "POST"])
 def contact():
     if request.method == "POST":
-        flash("Messaggio inviato! Ti risponderemo entro 24 ore.", "success")
+        flash("Message sent! We will get back to you within 24 hours.", "success")
         return redirect(url_for("contact"))
     return render_template("contact.html")
 

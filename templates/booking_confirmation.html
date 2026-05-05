@@ -1,31 +1,31 @@
 {% extends "base.html" %}
-{% block title %}Prenotazione Confermata – Chef at Home{% endblock %}
+{% block title %}Booking Confirmed – Chef at Home{% endblock %}
 
 {% block content %}
 <section class="section">
     <div class="container container-narrow">
         <div class="confirmation-box">
             <div class="confirmation-icon">✅</div>
-            <h1>Prenotazione Confermata!</h1>
-            <p class="confirmation-sub">Grazie {{ booking.name }}! Il tuo chef ti contatterà a breve.</p>
+            <h1>Booking Confirmed!</h1>
+            <p class="confirmation-sub">Thank you {{ booking.name }}! Your chef will contact you shortly.</p>
 
             <div class="booking-summary">
-                <h3>Riepilogo prenotazione #{{ booking.id }}</h3>
+                <h3>Booking summary #{{ booking.id }}</h3>
                 <div class="summary-row">
                     <span>👨‍🍳 Chef</span>
                     <strong>{{ booking.chef_name }}</strong>
                 </div>
                 <div class="summary-row">
-                    <span>📅 Data</span>
+                    <span>📅 Date</span>
                     <strong>{{ booking.date }}</strong>
                 </div>
                 <div class="summary-row">
-                    <span>🕐 Orario</span>
+                    <span>🕐 Time</span>
                     <strong>{{ booking.time }}</strong>
                 </div>
                 <div class="summary-row">
-                    <span>👥 Ospiti</span>
-                    <strong>{{ booking.guests }} persone</strong>
+                    <span>👥 Guests</span>
+                    <strong>{{ booking.guests }} people</strong>
                 </div>
                 <div class="summary-row">
                     <span>📧 Email</span>
@@ -33,13 +33,13 @@
                 </div>
                 {% if booking.diet %}
                 <div class="summary-row">
-                    <span>🥗 Dieta</span>
+                    <span>🥗 Diet</span>
                     <strong>{{ booking.diet | join(', ') }}</strong>
                 </div>
                 {% endif %}
                 {% if booking.notes %}
                 <div class="summary-row">
-                    <span>📝 Note</span>
+                    <span>📝 Notes</span>
                     <strong>{{ booking.notes }}</strong>
                 </div>
                 {% endif %}
@@ -56,8 +56,8 @@
             {% endif %}
 
             <div class="confirmation-actions">
-                <a href="{{ url_for('index') }}" class="btn-primary">Torna alla Home</a>
-                <a href="{{ url_for('recipes') }}" class="btn-outline">Esplora le Ricette</a>
+                <a href="{{ url_for('index') }}" class="btn-primary">Back to Home</a>
+                <a href="{{ url_for('recipes') }}" class="btn-outline">Explore Recipes</a>
             </div>
         </div>
     </div>

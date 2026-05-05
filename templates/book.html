@@ -1,11 +1,11 @@
 {% extends "base.html" %}
-{% block title %}Prenota uno Chef – Chef at Home{% endblock %}
+{% block title %}Book a Chef – Chef at Home{% endblock %}
 
 {% block content %}
 <section class="page-hero">
     <div class="container">
-        <h1>Prenota il tuo Chef</h1>
-        <p>Compila il form e il tuo chef ti contatterà entro 24 ore</p>
+        <h1>Book your Chef</h1>
+        <p>Fill in the form and your chef will contact you within 24 hours</p>
     </div>
 </section>
 
@@ -14,25 +14,25 @@
         <form class="booking-form" method="POST" action="{{ url_for('book') }}">
 
             <div class="form-section">
-                <h3>📋 I tuoi dati</h3>
+                <h3>📋 Your details</h3>
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="name">Nome e Cognome *</label>
-                        <input type="text" id="name" name="name" required placeholder="Mario Rossi">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="John Smith">
                     </div>
                     <div class="form-group">
                         <label for="email">Email *</label>
-                        <input type="email" id="email" name="email" required placeholder="mario@esempio.it">
+                        <input type="email" id="email" name="email" required placeholder="john@example.com">
                     </div>
                 </div>
                 <div class="form-group">
-                    <label for="phone">Telefono</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+39 333 000 0000">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+44 7700 000000">
                 </div>
             </div>
 
             <div class="form-section">
-                <h3>👨‍🍳 Scegli lo Chef</h3>
+                <h3>👨‍🍳 Choose your Chef</h3>
                 <div class="chef-selector">
                     {% for chef in chefs %}
                     <label class="chef-option {% if preselected == chef.id|string %}selected{% endif %}">
@@ -42,7 +42,7 @@
                             <span class="chef-option-flag">{{ chef.flag }}</span>
                             <div>
                                 <strong>{{ chef.name }}</strong>
-                                <small>{{ chef.cuisine }} · ⭐{{ chef.rating }} · da €{{ chef.price_per_hour }}/h</small>
+                                <small>{{ chef.cuisine }} · ⭐{{ chef.rating }} · from €{{ chef.price_per_hour }}/h</small>
                             </div>
                         </div>
                     </label>
@@ -51,29 +51,29 @@
             </div>
 
             <div class="form-section">
-                <h3>📅 Data e orario</h3>
+                <h3>📅 Date and time</h3>
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="date">Data *</label>
+                        <label for="date">Date *</label>
                         <input type="date" id="date" name="date" required min="{{ '2026-05-29' }}">
                     </div>
                     <div class="form-group">
-                        <label for="time">Orario *</label>
+                        <label for="time">Time *</label>
                         <select id="time" name="time" required>
-                            <option value="">Seleziona orario</option>
-                            <option value="12:00">12:00 – Pranzo</option>
-                            <option value="13:00">13:00 – Pranzo</option>
-                            <option value="19:00">19:00 – Cena</option>
-                            <option value="20:00">20:00 – Cena</option>
-                            <option value="21:00">21:00 – Cena</option>
+                            <option value="">Select time</option>
+                            <option value="12:00">12:00 – Lunch</option>
+                            <option value="13:00">13:00 – Lunch</option>
+                            <option value="19:00">19:00 – Dinner</option>
+                            <option value="20:00">20:00 – Dinner</option>
+                            <option value="21:00">21:00 – Dinner</option>
                         </select>
                     </div>
                     <div class="form-group">
-                        <label for="guests">N° ospiti *</label>
+                        <label for="guests">No. of guests *</label>
                         <select id="guests" name="guests" required>
-                            <option value="">Seleziona</option>
+                            <option value="">Select</option>
                             {% for n in range(2, 21) %}
-                            <option value="{{ n }}">{{ n }} persone</option>
+                            <option value="{{ n }}">{{ n }} people</option>
                             {% endfor %}
                         </select>
                     </div>
@@ -81,13 +81,13 @@
             </div>
 
             <div class="form-section">
-                <h3>🥗 Esigenze alimentari</h3>
+                <h3>🥗 Dietary requirements</h3>
                 <div class="checkbox-group">
                     <label class="checkbox-label">
                         <input type="checkbox" name="diet" value="vegan"> 🌱 Vegan
                     </label>
                     <label class="checkbox-label">
-                        <input type="checkbox" name="diet" value="vegetariano"> 🥦 Vegetariano
+                        <input type="checkbox" name="diet" value="vegetarian"> 🥦 Vegetarian
                     </label>
                     <label class="checkbox-label">
                         <input type="checkbox" name="diet" value="gluten-free"> 🌾 Gluten-Free
@@ -105,17 +105,17 @@
             </div>
 
             <div class="form-section">
-                <h3>📝 Note aggiuntive</h3>
+                <h3>📝 Additional notes</h3>
                 <div class="form-group">
                     <textarea name="notes" id="notes" rows="4"
-                        placeholder="Descrivi l'occasione, eventuali allergie, richieste speciali..."></textarea>
+                        placeholder="Describe the occasion, any allergies, special requests..."></textarea>
                 </div>
             </div>
 
             <button type="submit" class="btn-primary btn-xl btn-full">
-                Conferma Prenotazione
+                Confirm Booking
             </button>
-            <p class="form-note">* Campi obbligatori. Riceverai conferma via email entro 24 ore.</p>
+            <p class="form-note">* Required fields. You will receive confirmation by email within 24 hours.</p>
         </form>
     </div>
 </section>
