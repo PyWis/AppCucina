@@ -1,32 +1,32 @@
 {% extends "base.html" %}
-{% block title %}Chef at Home – Il Tuo Chef Privato a Domicilio{% endblock %}
+{% block title %}Chef at Home – Your Private Chef at Home{% endblock %}
 
 {% block content %}
 <!-- HERO -->
 <section class="hero">
     <div class="hero-content">
-        <div class="hero-badge">🚀 Launch il 28 Maggio 2026 · Cracco Restaurant, Milano</div>
-        <h1>Il tuo chef stellato<br><span class="highlight">direttamente a casa tua</span></h1>
+        <div class="hero-badge">🚀 Launch on May 28, 2026 · Cracco Restaurant, Milan</div>
+        <h1>Your Michelin-starred chef<br><span class="highlight">right at your home</span></h1>
         <p class="hero-sub">
-            Prenota i migliori chef internazionali per cene ed eventi privati.
-            Disponibile in tutta l'UE e nel Regno Unito.
+            Book the best international chefs for private dinners and events.
+            Available across the EU and the United Kingdom.
         </p>
         <div class="hero-cta">
-            <a href="{{ url_for('book') }}" class="btn-primary btn-lg">Prenota ora</a>
-            <a href="{{ url_for('chefs') }}" class="btn-outline btn-lg">Scopri i Chef</a>
+            <a href="{{ url_for('book') }}" class="btn-primary btn-lg">Book now</a>
+            <a href="{{ url_for('chefs') }}" class="btn-outline btn-lg">Explore Chefs</a>
         </div>
         <div class="hero-stats">
-            <div class="stat"><strong>6+</strong><span>Cucine internazionali</span></div>
-            <div class="stat"><strong>EU & UK</strong><span>Disponibilità</span></div>
-            <div class="stat"><strong>5★</strong><span>Valutazione media</span></div>
+            <div class="stat"><strong>6+</strong><span>International cuisines</span></div>
+            <div class="stat"><strong>EU & UK</strong><span>Availability</span></div>
+            <div class="stat"><strong>5★</strong><span>Average rating</span></div>
         </div>
     </div>
     <div class="hero-visual">
         <div class="hero-emoji-stack">
             <span class="emoji-big">👨‍🍳</span>
-            <div class="floating-badge badge-1">🇮🇹 Italiana</div>
-            <div class="floating-badge badge-2">🇯🇵 Giapponese</div>
-            <div class="floating-badge badge-3">🇫🇷 Francese</div>
+            <div class="floating-badge badge-1">🇮🇹 Italian</div>
+            <div class="floating-badge badge-2">🇯🇵 Japanese</div>
+            <div class="floating-badge badge-3">🇫🇷 French</div>
             <div class="floating-badge badge-4">⭐ 4.9</div>
         </div>
     </div>
@@ -35,25 +35,25 @@
 <!-- HOW IT WORKS -->
 <section class="section how-it-works">
     <div class="container">
-        <h2 class="section-title">Come funziona</h2>
-        <p class="section-sub">Tre semplici passi per avere uno chef a casa tua</p>
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub">Three simple steps to have a chef at your home</p>
         <div class="steps">
             <div class="step">
                 <div class="step-icon">🔍</div>
-                <h3>1. Scegli lo chef</h3>
-                <p>Sfoglia i profili dei nostri chef senior e scegli la cucina che preferisci</p>
+                <h3>1. Choose your chef</h3>
+                <p>Browse our senior chef profiles and pick the cuisine you prefer</p>
             </div>
             <div class="step-arrow">→</div>
             <div class="step">
                 <div class="step-icon">📅</div>
-                <h3>2. Prenota</h3>
-                <p>Seleziona data, orario e numero di ospiti. Indica eventuali esigenze alimentari</p>
+                <h3>2. Book</h3>
+                <p>Select date, time and number of guests. Specify any dietary requirements</p>
             </div>
             <div class="step-arrow">→</div>
             <div class="step">
                 <div class="step-icon">🍽️</div>
-                <h3>3. Goditi la cena</h3>
-                <p>Lo chef arriva, prepara tutto e tu godi dell'esperienza con i tuoi ospiti</p>
+                <h3>3. Enjoy your dinner</h3>
+                <p>The chef arrives, prepares everything and you enjoy the experience with your guests</p>
             </div>
         </div>
     </div>
@@ -62,8 +62,8 @@
 <!-- FEATURED CHEFS -->
 <section class="section section-dark">
     <div class="container">
-        <h2 class="section-title">I nostri chef stellati</h2>
-        <p class="section-sub">Scelti tra i migliori chef internazionali</p>
+        <h2 class="section-title">Our star chefs</h2>
+        <p class="section-sub">Chosen from the best international chefs</p>
         <div class="cards-grid">
             {% for chef in chefs %}
             <div class="card chef-card">
@@ -81,15 +81,15 @@
                         {% endfor %}
                     </div>
                     <div class="card-footer">
-                        <span class="price">da €{{ chef.price_per_hour }}/h</span>
-                        <a href="{{ url_for('book') }}?chef_id={{ chef.id }}" class="btn-primary btn-sm">Prenota</a>
+                        <span class="price">from €{{ chef.price_per_hour }}/h</span>
+                        <a href="{{ url_for('book') }}?chef_id={{ chef.id }}" class="btn-primary btn-sm">Book</a>
                     </div>
                 </div>
             </div>
             {% endfor %}
         </div>
         <div class="section-cta">
-            <a href="{{ url_for('chefs') }}" class="btn-outline">Vedi tutti i chef →</a>
+            <a href="{{ url_for('chefs') }}" class="btn-outline">View all chefs →</a>
         </div>
     </div>
 </section>
@@ -97,8 +97,8 @@
 <!-- RECIPES PREVIEW -->
 <section class="section">
     <div class="container">
-        <h2 class="section-title">Ricette della settimana</h2>
-        <p class="section-sub">Consigli settimanali dal nostro team di chef</p>
+        <h2 class="section-title">Recipes of the week</h2>
+        <p class="section-sub">Weekly tips from our team of chefs</p>
         <div class="cards-grid">
             {% for recipe in recipes %}
             <div class="card recipe-card">
@@ -120,7 +120,7 @@
             {% endfor %}
         </div>
         <div class="section-cta">
-            <a href="{{ url_for('recipes') }}" class="btn-outline">Esplora tutte le ricette →</a>
+            <a href="{{ url_for('recipes') }}" class="btn-outline">Explore all recipes →</a>
         </div>
     </div>
 </section>
@@ -128,27 +128,27 @@
 <!-- AUDIENCE -->
 <section class="section section-dark">
     <div class="container">
-        <h2 class="section-title">Per chi è Chef at Home?</h2>
+        <h2 class="section-title">Who is Chef at Home for?</h2>
         <div class="personas">
             <div class="persona">
                 <div class="persona-icon">👔</div>
-                <h3>Professionisti impegnati</h3>
-                <p>Poco tempo per cucinare ma voglia di impressionare ospiti importanti</p>
+                <h3>Busy professionals</h3>
+                <p>Little time to cook but eager to impress important guests</p>
             </div>
             <div class="persona">
                 <div class="persona-icon">💍</div>
-                <h3>Coppie e famiglie</h3>
-                <p>Per cene speciali, anniversari e momenti da ricordare</p>
+                <h3>Couples and families</h3>
+                <p>For special dinners, anniversaries and moments to remember</p>
             </div>
             <div class="persona">
                 <div class="persona-icon">🥗</div>
-                <h3>Esigenze alimentari</h3>
-                <p>Menu personalizzati: vegan, gluten-free, keto e molto altro</p>
+                <h3>Dietary needs</h3>
+                <p>Personalised menus: vegan, gluten-free, keto and much more</p>
             </div>
             <div class="persona">
                 <div class="persona-icon">🌍</div>
-                <h3>Amanti delle cucine del mondo</h3>
-                <p>Esplora le cucine internazionali senza muoverti da casa</p>
+                <h3>World cuisine lovers</h3>
+                <p>Explore international cuisines without leaving your home</p>
             </div>
         </div>
     </div>
@@ -159,10 +159,10 @@
     <div class="container">
         <div class="premium-cta-box">
             <div class="premium-cta-text">
-                <h2>Sblocca il piano Premium</h2>
-                <p>Menu personalizzati · Lista della spesa automatica · Video masterclass · Tracking nutrizionale</p>
+                <h2>Unlock the Premium plan</h2>
+                <p>Personalised meal plans · Automatic shopping list · Video masterclasses · Nutritional tracking</p>
             </div>
-            <a href="{{ url_for('premium') }}" class="btn-gold btn-lg">Scopri Premium ✨</a>
+            <a href="{{ url_for('premium') }}" class="btn-gold btn-lg">Discover Premium ✨</a>
         </div>
     </div>
 </section>
