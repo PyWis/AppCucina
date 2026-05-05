@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Contatti – Chef at Home{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Contattaci</h1>
+        <p>Il nostro team è disponibile via chat, email o call</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="contact-grid">
+            <div class="contact-form-col">
+                <h2>Scrivici un messaggio</h2>
+                <form class="booking-form" method="POST" action="{{ url_for('contact') }}">
+                    <div class="form-group">
+                        <label for="name">Nome *</label>
+                        <input type="text" id="name" name="name" required placeholder="Il tuo nome">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="tua@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Oggetto</label>
+                        <select name="subject" id="subject">
+                            <option value="info">Informazioni generali</option>
+                            <option value="booking">Prenotazione chef</option>
+                            <option value="premium">Piano Premium</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="media">Media &amp; Press</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Messaggio *</label>
+                        <textarea name="message" id="message" rows="5" required
+                            placeholder="Come possiamo aiutarti?"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Invia messaggio</button>
+                </form>
+            </div>
+
+            <div class="contact-info-col">
+                <h2>Il nostro team</h2>
+
+                <div class="team-card">
+                    <div class="team-avatar">S</div>
+                    <div>
+                        <strong>Salvatore</strong>
+                        <p>Account Manager</p>
+                        <small>Coordina i chef e gestisce tutte le richieste dei clienti</small>
+                    </div>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-avatar">V</div>
+                    <div>
+                        <strong>Valerio</strong>
+                        <p>Community &amp; Partnerships</p>
+                        <small>Gestisce relazioni con partner, eventi e media</small>
+                    </div>
+                </div>
+
+                <div class="contact-channels">
+                    <h3>Come contattarci</h3>
+                    <div class="channel">
+                        <span class="channel-icon">💬</span>
+                        <div>
+                            <strong>Chat in-app</strong>
+                            <p>Risposta immediata durante gli orari di apertura</p>
+                        </div>
+                    </div>
+                    <div class="channel">
+                        <span class="channel-icon">📧</span>
+                        <div>
+                            <strong>Email</strong>
+                            <p>Risposta entro 24 ore lavorative</p>
+                        </div>
+                    </div>
+                    <div class="channel">
+                        <span class="channel-icon">📞</span>
+                        <div>
+                            <strong>Prenota una call</strong>
+                            <p>Consulenza gratuita di 30 minuti</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-links">
+                    <h3>Seguici</h3>
+                    <div class="socials">
+                        <a href="#" class="social-btn">📸 Instagram</a>
+                        <a href="#" class="social-btn">🎵 TikTok</a>
+                        <a href="#" class="social-btn">▶️ YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

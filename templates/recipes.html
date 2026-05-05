@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Ricette – Chef at Home{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>Ricette della Settimana</h1>
+        <p>Consigli settimanali e ricette esclusive dai nostri chef internazionali</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="filter-bar">
+            <span class="filter-label">Dieta:</span>
+            <a href="{{ url_for('recipes') }}" class="filter-btn {% if not diet_filter %}active{% endif %}">Tutte</a>
+            {% for diet in ['vegan','vegetariano','gluten-free','keto'] %}
+            <a href="{{ url_for('recipes', diet=diet, premium='true' if show_premium else 'false') }}"
+               class="filter-btn {% if diet_filter == diet %}active{% endif %}">{{ diet }}</a>
+            {% endfor %}
+            <span class="filter-sep">|</span>
+            <a href="{{ url_for('recipes', diet=diet_filter, premium='true') }}"
+               class="filter-btn {% if show_premium %}active{% endif %}">✨ Premium</a>
+        </div>
+
+        <div class="cards-grid">
+            {% for recipe in recipes %}
+            <div class="card recipe-card {% if recipe.premium %}recipe-premium{% endif %}">
+                {% if recipe.premium %}
+                <div class="premium-badge">✨ Premium</div>
+                {% endif %}
+                <div class="recipe-emoji">{{ recipe.image_emoji }}</div>
+                <div class="card-body">
+                    <div class="recipe-meta">
+                        <span class="cuisine-tag">{{ recipe.cuisine }}</span>
+                        <span class="time-tag">⏱ {{ recipe.time }} min</span>
+                        <span class="difficulty-tag diff-{{ recipe.difficulty | lower }}">{{ recipe.difficulty }}</span>
+                    </div>
+                    <h3>{{ recipe.title }}</h3>
+                    <p>{{ recipe.description }}</p>
+                    <div class="diet-tags">
+                        {% for d in recipe.diet %}
+                        <span class="diet-tag">{{ d }}</span>
+                        {% endfor %}
+                    </div>
+                    {% if recipe.premium %}
+                    <a href="{{ url_for('premium') }}" class="btn-gold btn-sm">Sblocca Premium</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if not recipes %}
+        <div class="empty-state">
+            <span>🍳</span>
+            <p>Nessuna ricetta trovata con questi filtri.</p>
+            <a href="{{ url_for('recipes') }}" class="btn-primary">Vedi tutte</a>
+        </div>
+        {% endif %}
+
+        {% if not show_premium %}
+        <div class="premium-teaser">
+            <h3>✨ Vuoi accedere alle ricette Premium?</h3>
+            <p>Video masterclass, piani pasto personalizzati, lista della spesa automatica e tracking nutrizionale.</p>
+            <a href="{{ url_for('premium') }}" class="btn-gold">Scopri Premium</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

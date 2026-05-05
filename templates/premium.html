@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Premium – Chef at Home{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero-gold">
+    <div class="container">
+        <div class="premium-hero-badge">✨ Piano Premium</div>
+        <h1>Porta la tua esperienza<br>al livello successivo</h1>
+        <p>Tutto il meglio di Chef at Home, sbloccato per te</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="pricing-grid">
+            <!-- FREE -->
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h2>Free</h2>
+                    <div class="pricing-price"><span class="price-big">€0</span>/mese</div>
+                </div>
+                <ul class="pricing-features">
+                    <li class="feat-yes">✅ Ricette base</li>
+                    <li class="feat-yes">✅ Prenotazione chef</li>
+                    <li class="feat-yes">✅ Chat con il team</li>
+                    <li class="feat-yes">✅ Newsletter settimanale</li>
+                    <li class="feat-no">❌ Piani pasto personalizzati</li>
+                    <li class="feat-no">❌ Lista della spesa automatica</li>
+                    <li class="feat-no">❌ Video masterclass</li>
+                    <li class="feat-no">❌ Tracking nutrizionale</li>
+                    <li class="feat-no">❌ Ricette esclusive</li>
+                </ul>
+                <a href="{{ url_for('book') }}" class="btn-outline btn-full">Inizia gratis</a>
+            </div>
+
+            <!-- PREMIUM -->
+            <div class="pricing-card pricing-card-featured">
+                <div class="pricing-badge">Più popolare</div>
+                <div class="pricing-header">
+                    <h2>Premium</h2>
+                    <div class="pricing-price"><span class="price-big">€14.99</span>/mese</div>
+                    <small>o €129/anno – risparmia il 28%</small>
+                </div>
+                <ul class="pricing-features">
+                    <li class="feat-yes">✅ Tutto il piano Free</li>
+                    <li class="feat-yes">✅ Piani pasto personalizzati</li>
+                    <li class="feat-yes">✅ Lista della spesa automatica</li>
+                    <li class="feat-yes">✅ Video masterclass esclusive</li>
+                    <li class="feat-yes">✅ Tracking nutrizionale completo</li>
+                    <li class="feat-yes">✅ Ricette premium illimitate</li>
+                    <li class="feat-yes">✅ Priorità nelle prenotazioni</li>
+                    <li class="feat-yes">✅ Loyalty rewards doppi</li>
+                    <li class="feat-yes">✅ Supporto prioritario 24/7</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn-gold btn-full">Attiva Premium ✨</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="container">
+        <h2 class="section-title">Funzionalità Premium in dettaglio</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🗓️</div>
+                <h3>Piani pasto personalizzati</h3>
+                <p>L'AI analizza le tue preferenze e crea menu settimanali su misura per te e la tua famiglia</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🛒</div>
+                <h3>Lista della spesa automatica</h3>
+                <p>Genera automaticamente la lista ingredienti dal tuo piano pasto, integrata con i supermercati partner</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🎥</div>
+                <h3>Video Masterclass</h3>
+                <p>Impara tecniche professionali dai nostri chef stellati con video HD interattivi e Q&A live</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <h3>Tracking nutrizionale</h3>
+                <p>Monitora calorie, macro e micronutrienti. Supporto per diete vegan, keto, gluten-free e molto altro</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container container-narrow">
+        <div class="loyalty-box">
+            <h2>🏆 Loyalty Rewards</h2>
+            <p>Con Premium i tuoi punti fedeltà raddoppiano ad ogni prenotazione.</p>
+            <div class="loyalty-tiers">
+                <div class="tier">
+                    <span class="tier-icon">🥉</span>
+                    <strong>Bronze</strong>
+                    <small>0–4 prenotazioni</small>
+                </div>
+                <div class="tier">
+                    <span class="tier-icon">🥈</span>
+                    <strong>Silver</strong>
+                    <small>5–14 prenotazioni</small>
+                </div>
+                <div class="tier">
+                    <span class="tier-icon">🥇</span>
+                    <strong>Gold</strong>
+                    <small>15+ prenotazioni</small>
+                </div>
+                <div class="tier tier-premium">
+                    <span class="tier-icon">💎</span>
+                    <strong>Diamond</strong>
+                    <small>Solo Premium</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

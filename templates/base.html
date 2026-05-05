@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chef at Home{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-logo">
+                <span class="logo-icon">👨‍🍳</span>
+                <span>Chef <strong>at Home</strong></span>
+            </a>
+            <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{{ url_for('chefs') }}" {% if request.endpoint == 'chefs' %}class="active"{% endif %}>I Nostri Chef</a></li>
+                <li><a href="{{ url_for('recipes') }}" {% if request.endpoint == 'recipes' %}class="active"{% endif %}>Ricette</a></li>
+                <li><a href="{{ url_for('premium') }}" {% if request.endpoint == 'premium' %}class="active"{% endif %}>Premium</a></li>
+                <li><a href="{{ url_for('contact') }}" {% if request.endpoint == 'contact' %}class="active"{% endif %}>Contatti</a></li>
+                <li><a href="{{ url_for('book') }}" class="btn-primary">Prenota uno Chef</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="flash-container">
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-icon">👨‍🍳</span>
+                <span>Chef <strong>at Home</strong></span>
+                <p>di Salvo &amp; Valerio</p>
+            </div>
+            <div class="footer-links">
+                <h4>App</h4>
+                <a href="{{ url_for('chefs') }}">I Nostri Chef</a>
+                <a href="{{ url_for('recipes') }}">Ricette</a>
+                <a href="{{ url_for('premium') }}">Premium</a>
+                <a href="{{ url_for('book') }}">Prenota</a>
+            </div>
+            <div class="footer-links">
+                <h4>Contatti</h4>
+                <a href="{{ url_for('contact') }}">Scrivi a noi</a>
+                <p>📍 Milano, Italia</p>
+                <p>🌍 EU &amp; UK</p>
+            </div>
+            <div class="footer-launch">
+                <div class="launch-badge">
+                    <span>🚀 Launch Event</span>
+                    <strong>28 Maggio 2026</strong>
+                    <em>Cracco Restaurant, Milano</em>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Chef at Home · Salvo &amp; Valerio's Company · Tutti i diritti riservati</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

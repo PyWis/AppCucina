@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}I Nostri Chef – Chef at Home{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <h1>I Nostri Chef Stellati</h1>
+        <p>Senior chef internazionali pronti a trasformare la tua cucina in un ristorante d'élite</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="filter-bar">
+            <span class="filter-label">Filtra per cucina:</span>
+            <a href="{{ url_for('chefs') }}" class="filter-btn {% if not filter %}active{% endif %}">Tutte</a>
+            {% for cuisine in ['Italiana','Francese','Giapponese','Spagnola','Africana','Vegan'] %}
+            <a href="{{ url_for('chefs', cuisine=cuisine) }}" class="filter-btn {% if filter == cuisine %}active{% endif %}">{{ cuisine }}</a>
+            {% endfor %}
+        </div>
+
+        <div class="cards-grid cards-grid-wide">
+            {% for chef in chefs %}
+            <div class="card chef-card chef-card-full">
+                <div class="chef-avatar chef-avatar-lg">{{ chef.flag }}</div>
+                <div class="card-body">
+                    <div class="chef-meta">
+                        <span class="cuisine-tag">{{ chef.cuisine }}</span>
+                        <span class="rating">⭐ {{ chef.rating }}</span>
+                    </div>
+                    <h2>{{ chef.name }}</h2>
+                    <p>{{ chef.bio }}</p>
+                    <div class="specialties">
+                        {% for s in chef.specialties %}
+                        <span class="tag">{{ s }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="card-footer">
+                        <span class="price">da €{{ chef.price_per_hour }}/ora</span>
+                        <div class="card-actions">
+                            <a href="{{ url_for('chef_detail', chef_id=chef.id) }}" class="btn-outline btn-sm">Profilo</a>
+                            <a href="{{ url_for('book') }}?chef_id={{ chef.id }}" class="btn-primary btn-sm">Prenota</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if not chefs %}
+        <div class="empty-state">
+            <span>🔍</span>
+            <p>Nessun chef trovato per questa cucina.</p>
+            <a href="{{ url_for('chefs') }}" class="btn-primary">Vedi tutti</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

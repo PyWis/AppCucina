@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ chef.name }} – Chef at Home{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <a href="{{ url_for('chefs') }}" class="back-link">← Torna ai chef</a>
+        <div class="chef-profile">
+            <div class="chef-profile-header">
+                <div class="chef-avatar chef-avatar-xl">{{ chef.flag }}</div>
+                <div class="chef-profile-info">
+                    <span class="cuisine-tag cuisine-tag-lg">{{ chef.cuisine }}</span>
+                    <h1>{{ chef.name }}</h1>
+                    <div class="chef-rating-row">
+                        <span class="rating-lg">⭐ {{ chef.rating }} / 5.0</span>
+                        <span class="price-lg">da €{{ chef.price_per_hour }}/ora</span>
+                    </div>
+                    <p class="chef-bio">{{ chef.bio }}</p>
+                    <div class="specialties specialties-lg">
+                        {% for s in chef.specialties %}
+                        <span class="tag tag-lg">{{ s }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="chef-profile-body">
+                <div class="info-card">
+                    <h3>Cosa è incluso</h3>
+                    <ul class="include-list">
+                        <li>✅ Spesa e ingredienti inclusi</li>
+                        <li>✅ Preparazione e cottura completa</li>
+                        <li>✅ Presentazione e impiattamento</li>
+                        <li>✅ Pulizia del piano di lavoro</li>
+                        <li>✅ Menu personalizzabile</li>
+                        <li>✅ Adattamento a esigenze alimentari</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Budget del pasto</h3>
+                    <div class="budget-breakdown">
+                        <div class="budget-item">
+                            <span>🛒 Ingredienti</span>
+                            <span>5–15%</span>
+                        </div>
+                        <div class="budget-item">
+                            <span>👨‍🍳 Chef</span>
+                            <span>~40%</span>
+                        </div>
+                        <div class="budget-item">
+                            <span>📱 App</span>
+                            <span>~50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="book-cta">
+                <a href="{{ url_for('book') }}?chef_id={{ chef.id }}" class="btn-primary btn-xl">
+                    Prenota {{ chef.name }}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
